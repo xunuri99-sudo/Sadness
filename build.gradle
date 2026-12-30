@@ -28,5 +28,6 @@ tasks.register('fatJar', Jar) {
         configurations.runtimeClasspath.findAll { it.name.endsWith('.jar') }.collect { zipTree(it) }
     }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
 }
 tasks.named('build') { dependsOn 'fatJar' }
