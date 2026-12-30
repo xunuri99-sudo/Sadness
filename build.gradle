@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+group = 'tech.sadnes'
+version = '1.0-SNAPSHOT'
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+repositories { mavenCentral() }
+dependencies {
+    implementation 'org.java-websocket:Java-WebSocket:1.5.6'
+    implementation 'com.google.code.gson:gson:2.11.0'
+    implementation files('../libs/bcprov-jdk18on-1.83.jar')
+}
+application {
+    mainClass = 'tech.sadnes.server.ServerMain'
+}
+sourceSets.main.java.srcDirs = ['src/main/java']
+sourceSets.main.resources.srcDirs = ['src/main/resources']
+
+tasks.register('fatJar', Jar) {
+    archiveClassifier = 'all'
+    manifest {
+        attributes 'Main-Class': 'tech.sadnes.server.ServerMain'
+    }
+    from sourceSets.main.output
+    dependsOn configurations.runtimeClasspath
+    from {
+        configurations.runtimeClasspath.findAll { it.name.endsWith('.jar') }.collect { zipTree(it) }
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+tasks.named('build') { dependsOn 'fatJar' }

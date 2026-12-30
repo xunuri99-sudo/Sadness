@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: sadness-party-server
+    env: docker
+    region: frankfurt
+    plan: free
+    dockerfilePath: ./Dockerfile
+
+    envVars:
+      - key: SADNES_SECRET_KEY
+        value: ih72PmYNnZ3mmi5x/z1i9f4mVTc+99Yh7QMSzylyxUU=
